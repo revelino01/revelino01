@@ -110,9 +110,9 @@ A lot of it is built together with AI coding agents, and the READMEs say so.
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=revelino01&show_icons=true&hide_border=true&theme=github_dark&bg_color=00000000" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=revelino01&show_icons=true&hide_border=true&theme=default&bg_color=00000000" />
-  <img alt="GitHub stats" src="https://github-readme-stats.vercel.app/api?username=revelino01&show_icons=true&hide_border=true&theme=github_dark&bg_color=00000000" height="165" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=revelino01&show_icons=true&custom_title=GitHub%20stats&hide_rank=true&hide_border=true&theme=github_dark&bg_color=00000000" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=revelino01&show_icons=true&custom_title=GitHub%20stats&hide_rank=true&hide_border=true&theme=default&bg_color=00000000" />
+  <img alt="GitHub stats" src="https://github-readme-stats.vercel.app/api?username=revelino01&show_icons=true&custom_title=GitHub%20stats&hide_rank=true&hide_border=true&theme=github_dark&bg_color=00000000" height="165" />
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=revelino01&layout=compact&hide_border=true&langs_count=8&theme=github_dark&bg_color=00000000" />
