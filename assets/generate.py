@@ -183,7 +183,6 @@ def meter(t):
     <animate attributeName="width" dur="{D}s" repeatCount="indefinite" values="{ws}" keyTimes="{kt}"/>
     <animate attributeName="fill" calcMode="discrete" dur="{D}s" repeatCount="indefinite" values="{col_vals}" keyTimes="{col_kts}"/>
   </rect>
-  <rect class="shine" x="{bx}" y="{y}" width="60" height="18" fill="#ffffff" opacity=".18"/>
 </g>
 {windows(pct_items)}""")
 
@@ -443,9 +442,9 @@ def pipeline(t):
     out.append(f'<g class="a lintOn"><circle cx="{xs[0]}" cy="{ny}" r="22" fill="none" stroke="{t["green"]}" stroke-width="3"/>'
                f'<text x="{xs[0]}" y="{ny+7}" text-anchor="middle" font-size="20" fill="{t["green"]}" class="mono">✓</text>'
                f'<text class="mono" x="{xs[0]}" y="{ny+72}" text-anchor="middle" font-size="13" font-weight="700" fill="{t["green"]}">passed</text>'
-               f'<text class="mono" x="{xs[0]}" y="{ny+90}" text-anchor="middle" font-size="11" fill="{t["muted"]}">(412 warnings ignored)</text></g>')
+               f'<text class="mono" x="{xs[0]}" y="{ny+90}" text-anchor="middle" font-size="11" fill="{t["muted"]}">(412 warnings)</text></g>')
     # exploded nodes
-    for i, (st, sub) in ((1, ("obliterated", "(it had 0 tests anyway)")), (2, ("bypassed", "(reviewer was shot)"))):
+    for i, (st, sub) in ((1, ("obliterated", "(it had 0 tests)")), (2, ("bypassed", "(reviewer shot)"))):
         x = xs[i]
         out.append(f'<circle class="a boom{i} fb" cx="{x}" cy="{ny}" r="36" fill="url(#flash)"/>')
         for s in range(10):
