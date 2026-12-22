@@ -20,6 +20,16 @@
 @keyframes pop { 0%,70%,100% { transform: translateY(0); } 78% { transform: translateY(-4px); } 86% { transform: translateY(0); } }
 .dot { animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
+.bob { animation: bob 4.5s ease-in-out infinite; }
+.b2 { animation-delay: -1.5s; } .b3 { animation-delay: -3s; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+.bob { transform-box: fill-box; transform-origin: center; }
+.jit { animation: jit 3.7s steps(1) infinite; }
+.j2 { animation-delay: -1.2s; } .j3 { animation-delay: -2.5s; }
+@keyframes jit { 0%,88%,100% { transform: translate(0,0); } 90% { transform: translate(-5px,0); } 92% { transform: translate(4px,1px); } 94% { transform: translate(-2px,0); } }
+.peek { animation: peek 3.7s steps(1) infinite; opacity: 0; }
+.j2 .peek { animation-delay: -1.2s; } .j3 .peek { animation-delay: -2.5s; }
+@keyframes peek { 0%,89%,95%,100% { opacity: 0; } 90%,93% { opacity: .9; } }
 </style>
 
 <defs>
@@ -49,6 +59,7 @@
   <text class="mono" x="40" y="213" font-size="15" fill="#8b949e" clip-path="url(#c3)">&gt; do not expect good code here. do expect it to look cool.</text>
   <rect class="cursor" x="40" y="222" width="10" height="3" fill="#ff4fd8"/>
   <g class="tag"><rect x="40" y="246" width="100" height="30" rx="15" fill="none" stroke="#ff6b6b" stroke-width="1.5"/><text x="90" y="266" text-anchor="middle" class="mono" font-size="14" fill="#ff6b6b">tests: 0</text></g><g class="tag t2"><rect x="151.6" y="246" width="100" height="30" rx="15" fill="none" stroke="#ff4fd8" stroke-width="1.5"/><text x="201" y="266" text-anchor="middle" class="mono" font-size="14" fill="#ff4fd8">vibes: ∞</text></g><g class="tag t3"><rect x="263.2" y="246" width="201" height="30" rx="15" fill="none" stroke="#ffd33d" stroke-width="1.5"/><text x="364" y="266" text-anchor="middle" class="mono" font-size="14" fill="#ffd33d">reviewed by: nobody</text></g><g class="tag t4"><rect x="476.0" y="246" width="192" height="30" rx="15" fill="none" stroke="#3fff8b" stroke-width="1.5"/><text x="572" y="266" text-anchor="middle" class="mono" font-size="14" fill="#3fff8b">hallucinations: on</text></g>
+  <g class="bob"><g class="jit"><rect x="625" y="62" width="172" height="32" rx="3" fill="#000000" stroke="#ff6b6b" stroke-width="1.5"/><rect class="peek" x="629" y="66" width="164" height="24" fill="none" stroke="#ffffff" stroke-dasharray="3 5"/><text class="mono" x="711" y="83" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#ff4d4d">REDACTED BY LEGAL</text></g><text class="mono" x="711" y="110" text-anchor="middle" font-size="11" font-style="italic" fill="#8b949e">(the one that writes my code)</text></g><g class="bob b2"><g class="jit j2"><rect x="660" y="122" width="172" height="32" rx="3" fill="#000000" stroke="#ff6b6b" stroke-width="1.5"/><rect class="peek" x="664" y="126" width="164" height="24" fill="none" stroke="#ffffff" stroke-dasharray="3 5"/><text class="mono" x="746" y="143" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#ff4d4d">REDACTED BY LEGAL</text></g><text class="mono" x="746" y="170" text-anchor="middle" font-size="11" font-style="italic" fill="#8b949e">(the one with antigravity)</text></g><g class="bob b3"><g class="jit j3"><rect x="620" y="182" width="172" height="32" rx="3" fill="#000000" stroke="#ff6b6b" stroke-width="1.5"/><rect class="peek" x="624" y="186" width="164" height="24" fill="none" stroke="#ffffff" stroke-dasharray="3 5"/><text class="mono" x="706" y="203" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#ff4d4d">REDACTED BY LEGAL</text></g><text class="mono" x="706" y="230" text-anchor="middle" font-size="11" font-style="italic" fill="#8b949e">(the llama one)</text></g>
   <rect width="840" height="300" fill="url(#lines)"/>
   <rect class="scan" x="0" y="0" width="840" height="60" fill="url(#beam)"/>
 </g>

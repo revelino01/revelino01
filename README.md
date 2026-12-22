@@ -9,12 +9,6 @@
 </picture>
 
 <p>
-  <img src="https://img.shields.io/badge/Claude-writes%20the%20code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude: writes the code" />
-  <img src="https://img.shields.io/badge/Antigravity-writes%20more%20code-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Antigravity: writes more code" />
-  <img src="https://img.shields.io/badge/Ollama-runs%20it%20locally%2C%20slowly-000000?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama: runs it locally, slowly" />
-</p>
-
-<p>
   <img src="https://img.shields.io/badge/code%20quality-questionable-ff4fd8?style=for-the-badge" alt="code quality: questionable" />
   <img src="https://img.shields.io/badge/written%20by-an%20AI%20(mostly)-8250df?style=for-the-badge" alt="written by an AI (mostly)" />
   <img src="https://img.shields.io/badge/tests-what%20tests-cf222e?style=for-the-badge" alt="tests: what tests" />

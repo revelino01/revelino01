@@ -51,6 +51,25 @@ def write(name, theme, content):
 
 
 # ---------------------------------------------------------------- header
+
+def censor_blocks(t):
+    """Three floating censor bars where the tool logos would be. No logos, just the joke."""
+    items = [(625, 62, "the one that writes my code", "", ""),
+             (660, 122, "the one with antigravity", " b2", " j2"),
+             (620, 182, "the llama one", " b3", " j3")]
+    out = []
+    for x, y, hint, b, j in items:
+        out.append(
+            f'<g class="bob{b}"><g class="jit{j}">'
+            f'<rect x="{x}" y="{y}" width="172" height="32" rx="3" fill="#000000" stroke="{t["red"]}" stroke-width="1.5"/>'
+            f'<rect class="peek" x="{x+4}" y="{y+4}" width="164" height="24" fill="none" stroke="#ffffff" stroke-dasharray="3 5"/>'
+            f'<text class="mono" x="{x+86}" y="{y+21}" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#ff4d4d">REDACTED BY LEGAL</text>'
+            f'</g>'
+            f'<text class="mono" x="{x+86}" y="{y+48}" text-anchor="middle" font-size="11" font-style="italic" fill="{t["muted"]}">({escape(hint)})</text>'
+            f'</g>'
+        )
+    return "".join(out)
+
 def header(t):
     w, h = 840, 300
     css = f"""
@@ -71,6 +90,16 @@ def header(t):
 @keyframes pop {{ 0%,70%,100% {{ transform: translateY(0); }} 78% {{ transform: translateY(-4px); }} 86% {{ transform: translateY(0); }} }}
 .dot {{ animation: pulse 2.4s ease-in-out infinite; }}
 @keyframes pulse {{ 50% {{ opacity: .35; }} }}
+.bob {{ animation: bob 4.5s ease-in-out infinite; }}
+.b2 {{ animation-delay: -1.5s; }} .b3 {{ animation-delay: -3s; }}
+@keyframes bob {{ 0%,100% {{ transform: translateY(0) rotate(-2deg); }} 50% {{ transform: translateY(-6px) rotate(1.5deg); }} }}
+.bob {{ transform-box: fill-box; transform-origin: center; }}
+.jit {{ animation: jit 3.7s steps(1) infinite; }}
+.j2 {{ animation-delay: -1.2s; }} .j3 {{ animation-delay: -2.5s; }}
+@keyframes jit {{ 0%,88%,100% {{ transform: translate(0,0); }} 90% {{ transform: translate(-5px,0); }} 92% {{ transform: translate(4px,1px); }} 94% {{ transform: translate(-2px,0); }} }}
+.peek {{ animation: peek 3.7s steps(1) infinite; opacity: 0; }}
+.j2 .peek {{ animation-delay: -1.2s; }} .j3 .peek {{ animation-delay: -2.5s; }}
+@keyframes peek {{ 0%,89%,95%,100% {{ opacity: 0; }} 90%,93% {{ opacity: .9; }} }}
 """
     # typed lines reveal via SMIL clip widths
     line1 = "$ whoami"
@@ -115,6 +144,7 @@ def header(t):
   <text class="mono" x="40" y="213" font-size="15" fill="{t['muted']}" clip-path="url(#c3)">{escape(line3)}</text>
   <rect class="cursor" x="40" y="222" width="10" height="3" fill="{t['pink']}"/>
   {''.join(tag_svg)}
+  {censor_blocks(t)}
   <rect width="{w}" height="{h}" fill="url(#lines)"/>
   <rect class="scan" x="0" y="0" width="{w}" height="60" fill="url(#beam)"/>
 </g>
