@@ -71,9 +71,6 @@ def header(t):
 @keyframes pop {{ 0%,70%,100% {{ transform: translateY(0); }} 78% {{ transform: translateY(-4px); }} 86% {{ transform: translateY(0); }} }}
 .dot {{ animation: pulse 2.4s ease-in-out infinite; }}
 @keyframes pulse {{ 50% {{ opacity: .35; }} }}
-.spark {{ font-family: {EMOJI}; font-size: 22px; transform-box: fill-box; transform-origin: center; animation: float 5s ease-in-out infinite; }}
-.s2 {{ animation-delay: 1.6s; }} .s3 {{ animation-delay: 3.1s; }}
-@keyframes float {{ 0%,100% {{ transform: translateY(0) rotate(0deg); opacity: .9; }} 50% {{ transform: translateY(-10px) rotate(12deg); opacity: .5; }} }}
 """
     # typed lines reveal via SMIL clip widths
     line1 = "$ whoami"
@@ -118,9 +115,6 @@ def header(t):
   <text class="mono" x="40" y="213" font-size="15" fill="{t['muted']}" clip-path="url(#c3)">{escape(line3)}</text>
   <rect class="cursor" x="40" y="222" width="10" height="3" fill="{t['pink']}"/>
   {''.join(tag_svg)}
-  <text class="spark" x="700" y="112">✨</text>
-  <text class="spark s2" x="760" y="150">🤖</text>
-  <text class="spark s3" x="690" y="190">🧪</text>
   <rect width="{w}" height="{h}" fill="url(#lines)"/>
   <rect class="scan" x="0" y="0" width="{w}" height="60" fill="url(#beam)"/>
 </g>
@@ -249,59 +243,172 @@ def donut(t):
 
 # ---------------------------------------------------------------- CI pipeline
 def pipeline(t):
-    w, h = 840, 250
-    dur = 12
-    stages = [
-        ("lint", "✓", "passed", "(412 warnings ignored)", t["green"]),
-        ("tests", "⏭", "skipped", "(there are none)", t["yellow"]),
-        ("review", "⏭", "skipped", "(AI said LGTM)", t["yellow"]),
-        ("deploy", "🚀", "prod", "(friday, 4:59 PM)", t["cyan"]),
-        ("prod", "🔥", "on fire", "(as designed)", t["red"]),
-    ]
-    n = len(stages)
-    left = 110
-    gap = (w - 2 * left) / (n - 1)
-    parts = []
-    for i, (name, icon, status, sub, col) in enumerate(stages):
-        x = left + i * gap
-        on = (0.6 + i * 1.5) / dur
-        kt = f"0;{on:.3f};{on+0.02:.3f};0.92;0.96;1"
-        vals = "0;0;1;1;0;0"
-        if i < n - 1:
-            x2 = left + (i + 1) * gap
-            parts.append(f'<line x1="{x+22}" y1="110" x2="{x2-22}" y2="110" stroke="{t["border"]}" stroke-width="3" stroke-dasharray="6 6"/>')
-            parts.append(
-                f'<line x1="{x+22}" y1="110" x2="{x+22}" y2="110" stroke="{col}" stroke-width="3">'
-                f'<animate attributeName="x2" dur="{dur}s" repeatCount="indefinite" values="{x+22};{x+22};{x2-22};{x2-22};{x+22}" keyTimes="0;{on+0.02:.3f};{on+0.1:.3f};0.96;1"/></line>'
-            )
-        parts.append(f'<circle cx="{x}" cy="110" r="22" fill="{t["panel2"]}" stroke="{t["border"]}" stroke-width="2"/>')
-        parts.append(f'<text class="mono" x="{x}" y="160" text-anchor="middle" font-size="14" fill="{t["text"]}">{escape(name)}</text>')
-        parts.append(
-            f'<g opacity="0"><animate attributeName="opacity" dur="{dur}s" repeatCount="indefinite" values="{vals}" keyTimes="{kt}"/>'
-            f'<circle cx="{x}" cy="110" r="22" fill="none" stroke="{col}" stroke-width="3"/>'
-            f'<circle cx="{x}" cy="110" r="22" fill="none" stroke="{col}" stroke-width="2" opacity=".6">'
-            f'<animate attributeName="r" values="22;34" dur="1.4s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values=".6;0" dur="1.4s" repeatCount="indefinite"/></circle>'
-            f'<text x="{x}" y="118" text-anchor="middle" font-size="20" class="emoji" fill="{col}">{icon}</text>'
-            f'<text class="mono" x="{x}" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="{col}">{escape(status)}</text>'
-            f'<text class="mono" x="{x}" y="200" text-anchor="middle" font-size="11" fill="{t["muted"]}">{escape(sub)}</text>'
-            f'</g>'
-        )
-    final_on = (0.6 + n * 1.5) / dur
-    css = f"""
+    """A bullet skips tests and review, hits deploy and prod, then the whole card burns down."""
+    import random
+    rnd = random.Random(7)
+    w, h = 840, 300
+    D = 11  # seconds per loop; every keyframe below is a % of this
+    ny = 128
+    xs = [110 + i * 155 for i in range(5)]
+    names = ["lint", "tests", "review", "deploy", "prod"]
+    # % of the loop when the bullet reaches each node (it leaves lint at 12%)
+    b0, b1 = 12.0, 28.0
+    hit = [b0 + (b1 - b0) * (x - xs[0]) / (xs[-1] - xs[0]) for x in xs]
+    fire_on, fire_full, fire_off = 31.0, 40.0, 93.0
+
+    css = [f"""
 .mono {{ font-family: {MONO}; }}
 .emoji {{ font-family: {EMOJI}; }}
-"""
-    body = f"""
-<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="14" fill="{t['panel']}" stroke="{t['border']}"/>
+.a {{ animation-duration: {D}s; animation-iteration-count: infinite; animation-timing-function: linear; }}
+.fb {{ transform-box: fill-box; transform-origin: center; }}
+"""]
+
+    def kf(name, frames):
+        body = " ".join(f"{k} {{ {v} }}" for k, v in frames)
+        css.append(f"@keyframes {name} {{ {body} }}\n.{name} {{ animation-name: {name}; }}\n")
+
+    p = lambda v: f"{v:.2f}%"
+
+    # lint turns green
+    kf("lintOn", [("0%,4%", "opacity:0"), ("6%,96%", "opacity:1"), ("98%,100%", "opacity:0")])
+    # bullet flight
+    kf("bullet", [(f"0%,{p(b0-0.01)}", "transform:translateX(0); opacity:0"),
+                  (p(b0), "transform:translateX(0); opacity:1"),
+                  (p(b1), f"transform:translateX({xs[-1]-xs[0]}px); opacity:1"),
+                  (f"{p(b1+0.5)},100%", f"transform:translateX({xs[-1]-xs[0]}px); opacity:0")])
+    kf("muzzle", [(f"0%,{p(b0-0.5)}", "opacity:0; transform:scale(.2)"), (p(b0), "opacity:1; transform:scale(1.3)"),
+                  (f"{p(b0+2)},100%", "opacity:0; transform:scale(1.8)")])
+    # the bullet's trail grows behind it
+    kf("trail", [(f"0%,{p(b0)}", "transform:scaleX(0); opacity:0"), (p(b0+0.1), "opacity:1"),
+                 (p(b1), "transform:scaleX(1); opacity:1"), (f"{p(fire_full)},100%", "transform:scaleX(1); opacity:0")])
+
+    # tests + review explode
+    for i in (1, 2):
+        th = hit[i]
+        kf(f"node{i}", [(f"0%,{p(th-0.2)}", "transform:scale(1); opacity:1"), (p(th+0.6), "transform:scale(1.5); opacity:1"),
+                        (f"{p(th+1.6)},96%", "transform:scale(0); opacity:0"), ("100%", "transform:scale(1); opacity:1")])
+        kf(f"boom{i}", [(f"0%,{p(th-0.1)}", "transform:scale(.1); opacity:0"), (p(th+0.3), "transform:scale(1); opacity:1"),
+                        (f"{p(th+3)},100%", "transform:scale(2.4); opacity:0")])
+        kf(f"dead{i}", [(f"0%,{p(th+0.5)}", "opacity:0"), (f"{p(th+1.5)},95%", "opacity:1"), ("97%,100%", "opacity:0")])
+        for s in range(10):
+            ang = s * 36 + rnd.randint(-12, 12)
+            import math
+            dx = math.cos(math.radians(ang)) * rnd.randint(40, 75)
+            dy = math.sin(math.radians(ang)) * rnd.randint(40, 75)
+            kf(f"sh{i}_{s}", [(f"0%,{p(th-0.05)}", "transform:translate(0,0) rotate(0); opacity:0"),
+                              (p(th + 0.1), "transform:translate(0,0) rotate(0); opacity:1"),
+                              (f"{p(th + 4)},100%", f"transform:translate({dx:.0f}px,{dy + 30:.0f}px) rotate({rnd.randint(180, 540)}deg); opacity:0")])
+    # deploy + prod get hit
+    for i in (3, 4):
+        th = hit[i]
+        kf(f"on{i}", [(f"0%,{p(th-0.1)}", "opacity:0"), (p(th+0.4), "opacity:1"), ("95%", "opacity:1"), ("97%,100%", "opacity:0")])
+    # everything shakes when prod is hit, then keeps trembling while it burns
+    shake = [(f"0%,{p(hit[4]-0.1)}", "transform:translate(0,0)")]
+    pct = hit[4]
+    while pct < fire_off:
+        amp = 6 if pct < fire_full else 1.5
+        pct += 0.6
+        shake.append((p(pct), f"transform:translate({rnd.uniform(-amp, amp):.1f}px,{rnd.uniform(-amp, amp):.1f}px)"))
+    shake.append((f"{p(fire_off+0.5)},100%", "transform:translate(0,0)"))
+    kf("shake", shake)
+    # the whole card catches fire
+    kf("fire", [(f"0%,{p(fire_on)}", "opacity:0; transform:translateY(120px)"),
+                (p(fire_full), "opacity:1; transform:translateY(0)"),
+                (p(fire_off), "opacity:1; transform:translateY(0)"),
+                (f"{p(fire_off+3)},100%", "opacity:0; transform:translateY(0)")])
+    kf("glow", [(f"0%,{p(fire_on)}", "opacity:0"), (p(fire_full), "opacity:.9"), (p(fire_off), "opacity:.9"), (f"{p(fire_off+3)},100%", "opacity:0")])
+    kf("char", [(f"0%,{p(fire_on)}", "opacity:1"), (p(fire_full + 4), "opacity:.25"), (p(fire_off), "opacity:.25"), (f"{p(fire_off+3)},100%", "opacity:1")])
+    kf("edge", [(f"0%,{p(fire_on)}", f"stroke:{t['border']}; stroke-width:1"), (p(fire_full), "stroke:#ff7a00; stroke-width:4"),
+                (p(fire_off), "stroke:#ff3d00; stroke-width:4"), (f"{p(fire_off+3)},100%", f"stroke:{t['border']}; stroke-width:1")])
+    kf("fine", [(f"0%,{p(fire_full+3)}", "opacity:0; transform:scale(.6)"), (p(fire_full + 5), "opacity:1; transform:scale(1.08)"),
+                (p(fire_full + 6), "opacity:1; transform:scale(1)"), (p(fire_off), "opacity:1; transform:scale(1)"),
+                (f"{p(fire_off+2)},100%", "opacity:0; transform:scale(1)")])
+    kf("fine2", [(f"0%,{p(fire_full+9)}", "opacity:0"), (p(fire_full + 11), "opacity:1"), (p(fire_off), "opacity:1"),
+                 (f"{p(fire_off+2)},100%", "opacity:0")])
+    # always-on fire motion (only visible while the fire group is)
+    css.append("""
+.fl { transform-box: fill-box; transform-origin: 50% 100%; animation: flick .55s ease-in-out infinite alternate; }
+@keyframes flick { from { transform: scale(1,1); } to { transform: scale(1.12,1.22) skewX(4deg); } }
+.em { animation: rise 2.6s linear infinite; }
+@keyframes rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-260px); opacity: 0; } }
+""")
+
+    out = []
+    out.append(f"""
+<defs>
+  <clipPath id="card"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="14"/></clipPath>
+  <linearGradient id="flameR" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b3001b"/><stop offset=".6" stop-color="#ff3d00"/><stop offset="1" stop-color="#ff7a00" stop-opacity=".7"/></linearGradient>
+  <linearGradient id="flameO" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset=".55" stop-color="#ff8c00"/><stop offset="1" stop-color="#ffc400" stop-opacity=".8"/></linearGradient>
+  <linearGradient id="flameY" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9100"/><stop offset=".6" stop-color="#ffd600"/><stop offset="1" stop-color="#fff59d" stop-opacity=".9"/></linearGradient>
+  <linearGradient id="heat" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00" stop-opacity=".85"/><stop offset=".6" stop-color="#ff6d00" stop-opacity=".35"/><stop offset="1" stop-color="#1a0500" stop-opacity=".55"/></linearGradient>
+  <radialGradient id="flash"><stop offset="0" stop-color="#fff59d"/><stop offset=".5" stop-color="#ff9100"/><stop offset="1" stop-color="#ff3d00" stop-opacity="0"/></radialGradient>
+  <linearGradient id="trailG" x1="0" x2="1"><stop offset="0" stop-color="#ffd600" stop-opacity="0"/><stop offset="1" stop-color="#ffd600" stop-opacity=".9"/></linearGradient>
+</defs>
+<g class="a shake">
+<g clip-path="url(#card)">
+<rect width="{w}" height="{h}" fill="{t['panel']}"/>
+<g class="a char">
 <text class="mono" x="40" y="42" font-size="14" fill="{t['green']}">// exhibit B: my CI/CD pipeline</text>
 <text class="mono" x="{w-40}" y="42" text-anchor="end" font-size="12" fill="{t['muted']}">run #4,096 of 4,096 that "passed"</text>
-{''.join(parts)}
-<g opacity="0"><animate attributeName="opacity" dur="{dur}s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;{final_on:.3f};{final_on+0.02:.3f};0.92;0.96;1"/>
-  <text class="mono" x="{w/2}" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="{t['green']}">✓ build green. nobody asked how.</text>
-</g>
-"""
-    return svg(w, h, body, css, "A fake CI pipeline: lint passed, tests skipped, review skipped, deployed on Friday, prod on fire, build green")
+""")
+    # rails
+    out.append(f'<line x1="{xs[0]+22}" y1="{ny}" x2="{xs[-1]-22}" y2="{ny}" stroke="{t["border"]}" stroke-width="3" stroke-dasharray="6 6"/>')
+    out.append(f'<rect class="a trail" style="transform-origin:{xs[0]}px {ny}px" x="{xs[0]}" y="{ny-2}" width="{xs[-1]-xs[0]}" height="4" fill="url(#trailG)"/>')
+    for i, (x, n) in enumerate(zip(xs, names)):
+        out.append(f'<text class="mono" x="{x}" y="{ny+50}" text-anchor="middle" font-size="14" fill="{t["text"]}">{n}</text>')
+        if i in (1, 2):
+            out.append(f'<circle class="a node{i} fb" cx="{x}" cy="{ny}" r="22" fill="{t["panel2"]}" stroke="{t["border"]}" stroke-width="2"/>')
+        else:
+            out.append(f'<circle cx="{x}" cy="{ny}" r="22" fill="{t["panel2"]}" stroke="{t["border"]}" stroke-width="2"/>')
+    # lint
+    out.append(f'<g class="a lintOn"><circle cx="{xs[0]}" cy="{ny}" r="22" fill="none" stroke="{t["green"]}" stroke-width="3"/>'
+               f'<text x="{xs[0]}" y="{ny+7}" text-anchor="middle" font-size="20" fill="{t["green"]}" class="mono">✓</text>'
+               f'<text class="mono" x="{xs[0]}" y="{ny+72}" text-anchor="middle" font-size="13" font-weight="700" fill="{t["green"]}">passed</text>'
+               f'<text class="mono" x="{xs[0]}" y="{ny+90}" text-anchor="middle" font-size="11" fill="{t["muted"]}">(412 warnings ignored)</text></g>')
+    # exploded nodes
+    for i, (st, sub) in ((1, ("obliterated", "(it had 0 tests anyway)")), (2, ("bypassed", "(reviewer was shot)"))):
+        x = xs[i]
+        out.append(f'<circle class="a boom{i} fb" cx="{x}" cy="{ny}" r="36" fill="url(#flash)"/>')
+        for s in range(10):
+            col = [t["yellow"], t["red"], t["muted"], "#ff9100"][s % 4]
+            out.append(f'<rect class="a sh{i}_{s} fb" x="{x-4}" y="{ny-4}" width="{rnd.randint(5,10)}" height="{rnd.randint(4,8)}" fill="{col}"/>')
+        out.append(f'<g class="a dead{i}"><text x="{x}" y="{ny+9}" text-anchor="middle" font-size="24" class="emoji">💥</text>'
+                   f'<text class="mono" x="{x}" y="{ny+72}" text-anchor="middle" font-size="13" font-weight="700" fill="{t["red"]}">{st}</text>'
+                   f'<text class="mono" x="{x}" y="{ny+90}" text-anchor="middle" font-size="11" fill="{t["muted"]}">{escape(sub)}</text></g>')
+    # deploy, prod
+    for i, ic, col, st, sub in ((3, "🚀", t["cyan"], "deployed", "(friday, 4:59 PM)"), (4, "😬", t["red"], "hit", "(by a bullet)")):
+        x = xs[i]
+        out.append(f'<g class="a on{i}"><circle cx="{x}" cy="{ny}" r="22" fill="none" stroke="{col}" stroke-width="3"/>'
+                   f'<text x="{x}" y="{ny+8}" text-anchor="middle" font-size="20" class="emoji">{ic}</text>'
+                   f'<text class="mono" x="{x}" y="{ny+72}" text-anchor="middle" font-size="13" font-weight="700" fill="{col}">{st}</text>'
+                   f'<text class="mono" x="{x}" y="{ny+90}" text-anchor="middle" font-size="11" fill="{t["muted"]}">{escape(sub)}</text></g>')
+    out.append("</g>")  # end char
+    # bullet + muzzle flash
+    out.append(f'<circle class="a muzzle fb" cx="{xs[0]+26}" cy="{ny}" r="16" fill="url(#flash)"/>')
+    out.append(f'<g class="a bullet"><g transform="translate({xs[0]},{ny})">'
+               f'<rect x="-34" y="-3" width="34" height="6" rx="3" fill="url(#trailG)"/>'
+               f'<path d="M-6,-6 L6,-6 Q16,0 6,6 L-6,6 Z" fill="#ffd600" stroke="#b36b00" stroke-width="1.5"/></g></g>')
+    # fire: heat overlay, three flame layers, embers
+    out.append(f'<rect class="a glow" width="{w}" height="{h}" fill="url(#heat)" opacity="0"/>')
+    out.append('<g class="a fire" opacity="0">')
+    for grad, n, hmin, hmax, wmin, wmax in (("flameR", 22, 200, 300, 60, 90), ("flameO", 28, 130, 210, 45, 70), ("flameY", 34, 60, 120, 30, 50)):
+        for k in range(n):
+            x = (k + rnd.uniform(-0.3, 0.3)) * (w + 40) / n - 10
+            fh = rnd.uniform(hmin, hmax)
+            fw = rnd.uniform(wmin, wmax)
+            d = f"M{-fw/2:.0f},0 C{-fw/2:.0f},{-fh*0.45:.0f} {-fw*0.1:.0f},{-fh*0.55:.0f} 0,{-fh:.0f} C{fw*0.12:.0f},{-fh*0.6:.0f} {fw/2:.0f},{-fh*0.42:.0f} {fw/2:.0f},0 Z"
+            out.append(f'<g transform="translate({x:.0f},{h+8})"><path class="fl" style="animation-delay:-{rnd.uniform(0,0.55):.2f}s;animation-duration:{rnd.uniform(.35,.7):.2f}s" d="{d}" fill="url(#{grad})"/></g>')
+    for k in range(26):
+        x = rnd.uniform(10, w - 10)
+        out.append(f'<circle class="em" style="animation-delay:-{rnd.uniform(0,2.6):.2f}s;animation-duration:{rnd.uniform(1.8,3.2):.2f}s" cx="{x:.0f}" cy="{h-rnd.uniform(0,40):.0f}" r="{rnd.uniform(1.5,3.5):.1f}" fill="{rnd.choice(["#ffd600", "#ff9100", "#fff59d"])}"/>')
+    out.append("</g>")
+    # this is fine
+    out.append(f'<g class="a fine fb"><text class="mono" x="{w/2}" y="{h/2-6}" text-anchor="middle" font-size="40" font-weight="800" fill="#ffffff" stroke="#3a0a00" stroke-width="6" paint-order="stroke">this is fine.</text></g>')
+    out.append(f'<g class="a fine2"><text class="mono" x="{w/2}" y="{h/2+30}" text-anchor="middle" font-size="15" font-weight="700" fill="#eaffea" stroke="#3a0a00" stroke-width="4" paint-order="stroke">✓ all checks passed (we deleted them)</text></g>')
+    out.append("</g>")  # end clip
+    out.append(f'<rect class="a edge" x="1" y="1" width="{w-2}" height="{h-2}" rx="14" fill="none" stroke="{t["border"]}"/>')
+    out.append("</g>")  # end shake
+    return svg(w, h, "".join(out), "".join(css), "A fake CI pipeline: a bullet blows up the tests and review steps, hits deploy and prod, and then the whole thing catches fire")
 
 
 # ---------------------------------------------------------------- AI code review

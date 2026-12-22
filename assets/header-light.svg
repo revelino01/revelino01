@@ -20,9 +20,6 @@
 @keyframes pop { 0%,70%,100% { transform: translateY(0); } 78% { transform: translateY(-4px); } 86% { transform: translateY(0); } }
 .dot { animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
-.spark { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size: 22px; transform-box: fill-box; transform-origin: center; animation: float 5s ease-in-out infinite; }
-.s2 { animation-delay: 1.6s; } .s3 { animation-delay: 3.1s; }
-@keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); opacity: .9; } 50% { transform: translateY(-10px) rotate(12deg); opacity: .5; } }
 </style>
 
 <defs>
@@ -52,9 +49,6 @@
   <text class="mono" x="40" y="213" font-size="15" fill="#59636e" clip-path="url(#c3)">&gt; do not expect good code here. do expect it to look cool.</text>
   <rect class="cursor" x="40" y="222" width="10" height="3" fill="#c2188f"/>
   <g class="tag"><rect x="40" y="246" width="100" height="30" rx="15" fill="none" stroke="#cf222e" stroke-width="1.5"/><text x="90" y="266" text-anchor="middle" class="mono" font-size="14" fill="#cf222e">tests: 0</text></g><g class="tag t2"><rect x="151.6" y="246" width="100" height="30" rx="15" fill="none" stroke="#c2188f" stroke-width="1.5"/><text x="201" y="266" text-anchor="middle" class="mono" font-size="14" fill="#c2188f">vibes: ∞</text></g><g class="tag t3"><rect x="263.2" y="246" width="201" height="30" rx="15" fill="none" stroke="#9a6700" stroke-width="1.5"/><text x="364" y="266" text-anchor="middle" class="mono" font-size="14" fill="#9a6700">reviewed by: nobody</text></g><g class="tag t4"><rect x="476.0" y="246" width="192" height="30" rx="15" fill="none" stroke="#1a7f37" stroke-width="1.5"/><text x="572" y="266" text-anchor="middle" class="mono" font-size="14" fill="#1a7f37">hallucinations: on</text></g>
-  <text class="spark" x="700" y="112">✨</text>
-  <text class="spark s2" x="760" y="150">🤖</text>
-  <text class="spark s3" x="690" y="190">🧪</text>
   <rect width="840" height="300" fill="url(#lines)"/>
   <rect class="scan" x="0" y="0" width="840" height="60" fill="url(#beam)"/>
 </g>
