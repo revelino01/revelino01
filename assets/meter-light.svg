@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="230" viewBox="0 0 840 230" role="img" aria-label="Slop meter: token saturation 100%, delusional confidence 91%, works on my phone 87%, authentic human cognition 3%">
+<title>Slop meter: token saturation 100%, delusional confidence 91%, works on my phone 87%, authentic human cognition 3%</title>
+<style>
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.mono { font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
+.flk { animation: flk 1.7s steps(1) infinite; }
+@keyframes flk { 0%,100% { opacity: 1; } 20% { opacity: .2; } 24% { opacity: 1; } 61% { opacity: .4; } 64% { opacity: 1; } }
+.shine { animation: shine 2.8s linear infinite; }
+@keyframes shine { from { transform: translateX(-120px); } to { transform: translateX(560px); } }
+.warn { animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+</style>
+
+<rect x="1" y="1" width="838" height="228" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="mono warn" x="40" y="42" font-size="15" font-weight="700" fill="#9a6700">⚠ LATENT SPACE TELEMETRY</text>
+<text class="mono" x="800" y="42" text-anchor="end" font-size="12" fill="#59636e">numbers are made up, just like my code</text>
+
+<text class="mono" x="40" y="84" font-size="14" fill="#1f2328">Token saturation</text>
+<rect x="300" y="70" width="440" height="18" rx="9" fill="#eef1f5" stroke="#d0d7de"/>
+<clipPath id="b0"><rect x="300" y="70" width="440" height="18" rx="9"/></clipPath>
+<g clip-path="url(#b0)">
+  <rect class="" x="300" y="70" height="18" rx="9" fill="#c2188f" width="0">
+    <animate attributeName="width" values="0;0;440;440" keyTimes="0;0.000;0.233;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <rect class="shine" x="300" y="70" width="60" height="18" fill="#ffffff" opacity=".18"/>
+</g>
+<text class="mono " x="754" y="84" font-size="14" fill="#c2188f">100%</text>
+<text class="mono" x="40" y="122" font-size="14" fill="#1f2328">Delusional confidence</text>
+<rect x="300" y="108" width="440" height="18" rx="9" fill="#eef1f5" stroke="#d0d7de"/>
+<clipPath id="b1"><rect x="300" y="108" width="440" height="18" rx="9"/></clipPath>
+<g clip-path="url(#b1)">
+  <rect class="" x="300" y="108" height="18" rx="9" fill="#8250df" width="0">
+    <animate attributeName="width" values="0;0;400;400" keyTimes="0;0.042;0.275;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <rect class="shine" x="300" y="108" width="60" height="18" fill="#ffffff" opacity=".18"/>
+</g>
+<text class="mono " x="754" y="122" font-size="14" fill="#8250df">91%</text>
+<text class="mono" x="40" y="160" font-size="14" fill="#1f2328">Works on my phone</text>
+<rect x="300" y="146" width="440" height="18" rx="9" fill="#eef1f5" stroke="#d0d7de"/>
+<clipPath id="b2"><rect x="300" y="146" width="440" height="18" rx="9"/></clipPath>
+<g clip-path="url(#b2)">
+  <rect class="" x="300" y="146" height="18" rx="9" fill="#1a7f37" width="0">
+    <animate attributeName="width" values="0;0;383;383" keyTimes="0;0.083;0.317;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <rect class="shine" x="300" y="146" width="60" height="18" fill="#ffffff" opacity=".18"/>
+</g>
+<text class="mono " x="754" y="160" font-size="14" fill="#1a7f37">87%</text>
+<text class="mono" x="40" y="198" font-size="14" fill="#1f2328">Authentic human cognition</text>
+<rect x="300" y="184" width="440" height="18" rx="9" fill="#eef1f5" stroke="#d0d7de"/>
+<clipPath id="b3"><rect x="300" y="184" width="440" height="18" rx="9"/></clipPath>
+<g clip-path="url(#b3)">
+  <rect class="flk" x="300" y="184" height="18" rx="9" fill="#0969da" width="0">
+    <animate attributeName="width" values="0;0;13;13" keyTimes="0;0.125;0.358;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <rect class="shine" x="300" y="184" width="60" height="18" fill="#ffffff" opacity=".18"/>
+</g>
+<text class="mono flk" x="754" y="198" font-size="14" fill="#0969da">3%</text>
+
+</svg>

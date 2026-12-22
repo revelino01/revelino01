@@ -1,138 +1,86 @@
-<!-- Profile README for github.com/revelino01 -->
+<!-- Every image here is an animated SVG made by assets/generate.py. No JavaScript was harmed. -->
 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&height=200&section=header&text=revelino01&fontSize=56&fontAlignY=38&desc=Android%20tinkering%20%E2%80%A2%20Rust%20%E2%80%A2%20AI%20tooling&descAlignY=58&descSize=18&animation=fadeIn&color=0:0d1117,50:4c1d95,100:7c3aed&fontColor=ffffff" />
-  <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&height=200&section=header&text=revelino01&fontSize=56&fontAlignY=38&desc=Android%20tinkering%20%E2%80%A2%20Rust%20%E2%80%A2%20AI%20tooling&descAlignY=58&descSize=18&animation=fadeIn&color=0:ede9fe,50:c4b5fd,100:8b5cf6&fontColor=1e1b4b" />
-  <img alt="revelino01 banner" src="https://capsule-render.vercel.app/api?type=waving&height=200&section=header&text=revelino01&fontSize=56&fontAlignY=38&desc=Android%20tinkering%20%E2%80%A2%20Rust%20%E2%80%A2%20AI%20tooling&descAlignY=58&descSize=18&animation=fadeIn&color=0:0d1117,50:4c1d95,100:7c3aed&fontColor=ffffff" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg" />
+  <img alt="revelino01: do not expect good code here" src="assets/header-dark.svg" width="100%" />
 </picture>
 
-<a href="https://github.com/revelino01">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1200&color=A78BFA&center=true&vCenter=true&width=640&lines=I+make+Android+phones+do+things+they+weren't+meant+to;Rewriting+VS+Code+in+Rust%2C+because+why+not;Building+tools+for+AI+agents+(and+catching+their+code);Vibe+coded+with+AI+agents%2C+and+I+say+so" alt="Typing intro" />
-</a>
-
 <p>
-  <a href="https://github.com/revelino01?tab=repositories"><img src="https://img.shields.io/badge/Repos-Android%20%E2%80%A2%20Rust%20%E2%80%A2%20AI-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="Repos" /></a>
-  <a href="https://github.com/revelino01?tab=followers"><img src="https://img.shields.io/github/followers/revelino01?style=for-the-badge&logo=github&label=Followers&color=4c1d95" alt="Followers" /></a>
-  <img src="https://img.shields.io/badge/Vibe%20coded-and%20proud-a78bfa?style=for-the-badge" alt="Vibe coded" />
+  <img src="https://img.shields.io/badge/code%20quality-questionable-ff4fd8?style=for-the-badge" alt="code quality: questionable" />
+  <img src="https://img.shields.io/badge/written%20by-an%20AI%20(mostly)-8250df?style=for-the-badge" alt="written by an AI (mostly)" />
+  <img src="https://img.shields.io/badge/tests-what%20tests-cf222e?style=for-the-badge" alt="tests: what tests" />
 </p>
+
+<p><i>Hi. Most of the code on this account was written by AI agents while I watched and said "nice".<br/>
+Do not expect good code here. Do expect it to look cool.</i></p>
 
 </div>
 
-<h2>👋 Hey there</h2>
+<h2>🍩 Exhibit A: things an AI can draw in a README</h2>
 
-<p>
-I like projects that are a little weird and technically interesting. Most of what lives here is about
-<b>bending Android phones to my will</b>, <b>rebuilding big tools in Rust</b>, and <b>building tools for AI agents</b>.
-A lot of it is built together with AI coding agents, and the READMEs say so.
-</p>
+<div align="center">
 
-<ul>
-  <li>📱 Giving AI agents hands on a real phone with <a href="https://github.com/revelino01/android-ai-companion">AI Companion</a></li>
-  <li>🦀 Rewriting VS Code in Rust with <a href="https://github.com/revelino01/vscode-in-rust">RustCode</a></li>
-  <li>🕵️ Catching AI-written code with <a href="https://github.com/revelino01/ai-code-detector">AI Code Detector</a></li>
-  <li>🔧 Poking at phone performance, thermals and networking over ADB, with no root</li>
-</ul>
-
-<h2>🚀 Featured projects</h2>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3>🤖 <a href="https://github.com/revelino01/android-ai-companion">AI Companion</a></h3>
-<p>Android companion app for any AI agent. Replaces ADB with a local HTTP API for accessibility, gestures, screenshots and notifications.</p>
-<p><img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" /> <img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android" /></p>
-</td>
-<td width="50%" valign="top">
-<h3>🦀 <a href="https://github.com/revelino01/vscode-in-rust">RustCode</a></h3>
-<p>A ground-up Rust rewrite of Visual Studio Code, aiming for a 1:1 VS Code experience and real extension support without Electron.</p>
-<p><img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" /></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3>🕵️ <a href="https://github.com/revelino01/ai-code-detector">AI Code Detector</a></h3>
-<p>Statistical and heuristic detector for AI-generated source code. A Rust CLI and library, plus a standalone Python script.</p>
-<p><img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" /> <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /></p>
-</td>
-<td width="50%" valign="top">
-<h3>🧠 <a href="https://github.com/revelino01/ml-model-builder-skill">ML Model Builder Skill</a></h3>
-<p>A Claude Agent Skill that builds the lightest model that works: rules or a state machine, classical ML, or a neural network.</p>
-<p><img src="https://img.shields.io/badge/Claude%20Skill-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Skill" /> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell" /></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3>📡 <a href="https://github.com/revelino01/netmon">NetMon</a></h3>
-<p>Android network monitor built on VpnService packet capture. No root required.</p>
-<p><img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" /> <img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android" /></p>
-</td>
-<td width="50%" valign="top">
-<h3>📶 <a href="https://github.com/revelino01/esp32s3-sniffer-android">ESP32-S3 Sniffer</a></h3>
-<p>Android dashboard app for an ESP32-S3 WiFi packet sniffer.</p>
-<p><img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" /> <img src="https://img.shields.io/badge/ESP32--S3-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32-S3" /></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3>📮 <a href="https://github.com/revelino01/vibe-coded-p0sTm4n-for-android">Postman for Android</a></h3>
-<p>An Android-native take on Postman and Insomnia in Jetpack Compose, compatible with Postman Collection v2.1 files.</p>
-<p><img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" /> <img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android" /></p>
-</td>
-<td width="50%" valign="top">
-<h3>🐾 <a href="https://github.com/revelino01/clawpet">ClawPet</a></h3>
-<p>A live virtual pet widget for the Android home screen. Feed it, play with it, and keep it from getting sad.</p>
-<p><img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" /> <img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android" /></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3>🔥 <a href="https://github.com/revelino01/iqoo13-performance-thermal-power-audit">iQOO 13 Performance Audit</a></h3>
-<p>A thorough non-root ADB audit of performance, thermal management and power modes on the iQOO 13.</p>
-<p><img src="https://img.shields.io/badge/ADB-3DDC84?style=flat-square&logo=android&logoColor=white" alt="ADB" /></p>
-</td>
-<td width="50%" valign="top">
-<h3>🎮 <a href="https://github.com/revelino01/WASM-benchmark">WASM Renderer Benchmark</a></h3>
-<p>A client-side GPU rendering benchmark in C, WebAssembly and WebGL 2.0 that runs on any device's browser.</p>
-<p><img src="https://img.shields.io/badge/C%20%2B%20WASM-654FF0?style=flat-square&logo=webassembly&logoColor=white" alt="C + WASM" /> <img src="https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white" alt="Django" /></p>
-</td>
-</tr>
-</table>
-
-<h2>🧰 Tech I use</h2>
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,rust,java,py,js,c,wasm,django,powershell,githubactions,git&perline=12" alt="Tech stack" />
-</p>
-
-<h2>📊 GitHub stats</h2>
-
-<p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=revelino01&show_icons=true&custom_title=GitHub%20stats&hide_rank=true&hide_border=true&theme=github_dark&bg_color=00000000" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=revelino01&show_icons=true&custom_title=GitHub%20stats&hide_rank=true&hide_border=true&theme=default&bg_color=00000000" />
-  <img alt="GitHub stats" src="https://github-readme-stats.vercel.app/api?username=revelino01&show_icons=true&custom_title=GitHub%20stats&hide_rank=true&hide_border=true&theme=github_dark&bg_color=00000000" height="165" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/donut-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/donut-light.svg" />
+  <img alt="A spinning 3D donut drawn in pure SVG" src="assets/donut-dark.svg" width="100%" />
 </picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=revelino01&layout=compact&hide_border=true&langs_count=8&theme=github_dark&bg_color=00000000" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=revelino01&layout=compact&hide_border=true&langs_count=8&theme=default&bg_color=00000000" />
-  <img alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=revelino01&layout=compact&hide_border=true&langs_count=8&theme=github_dark&bg_color=00000000" height="165" />
-</picture>
-</p>
 
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=revelino01&hide_border=true&theme=github-dark-blue&background=00000000" />
-  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=revelino01&hide_border=true&theme=default&background=00000000" />
-  <img alt="GitHub streak" src="https://streak-stats.demolab.com?user=revelino01&hide_border=true&theme=github-dark-blue&background=00000000" />
-</picture>
-</p>
+</div>
 
-<h2>🧪 The archive</h2>
+<h2>🚦 Exhibit B: my quality process</h2>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/pipeline-light.svg" />
+  <img alt="A fake CI pipeline where the tests and review are skipped and prod catches fire" src="assets/pipeline-dark.svg" width="100%" />
+</picture>
+
+</div>
+
+<h2>🧐 Exhibit C: code review</h2>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/review-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/review-light.svg" />
+  <img alt="An AI approves a very bad is_even function" src="assets/review-dark.svg" width="100%" />
+</picture>
+
+</div>
+
+<h2>📡 Live telemetry</h2>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/meter-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/meter-light.svg" />
+  <img alt="Slop meter with made up numbers" src="assets/meter-dark.svg" width="100%" />
+</picture>
+
+</div>
+
+<h2>🧰 Core competencies</h2>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
+  <img alt="A scrolling list of AI slop skills" src="assets/stack-dark.svg" width="100%" />
+</picture>
+
+</div>
 
 <details>
-<summary><b>Open the original README: pure unadulterated AI slop, preserved for science</b></summary>
+<summary><b>🧪 Open the original README: pure unadulterated AI slop, preserved for science</b></summary>
 
 <br />
 
@@ -284,9 +232,11 @@ Every byte, pixel, and hallucination was conjured from raw tensor mathematics an
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&height=110&section=footer&color=0:7c3aed,50:4c1d95,100:0d1117" />
-  <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&height=110&section=footer&color=0:8b5cf6,50:c4b5fd,100:ede9fe" />
-  <img alt="footer" src="https://capsule-render.vercel.app/api?type=waving&height=110&section=footer&color=0:7c3aed,50:4c1d95,100:0d1117" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg" />
+  <img alt="Compiling personality, stuck at 99%" src="assets/footer-dark.svg" width="100%" />
 </picture>
+
+<sub>Light and dark mode both supported, which is more than I can say for my apps.</sub>
 
 </div>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="150" viewBox="0 0 840 150" role="img" aria-label="Compiling personality: stuck at 99%. Thanks for scrolling this far.">
+<title>Compiling personality: stuck at 99%. Thanks for scrolling this far.</title>
+<style>
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.mono { font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
+.cursor { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.pct { animation: stuck 5s steps(1) infinite; }
+@keyframes stuck { 0%,100% { opacity: 1; } 48% { opacity: .3; } 52% { opacity: 1; } }
+.shine { animation: shine 2.2s linear infinite; }
+@keyframes shine { from { transform: translateX(-100px); } to { transform: translateX(640px); } }
+</style>
+
+<rect x="1" y="1" width="838" height="148" rx="14" fill="#161b22" stroke="#30363d"/>
+<text class="mono" x="40" y="42" font-size="14" fill="#3fff8b">$ ./compile_personality.sh</text>
+<rect x="40" y="62" width="620" height="16" rx="8" fill="#1c2230" stroke="#30363d"/>
+<clipPath id="f"><rect x="40" y="62" width="620" height="16" rx="8"/></clipPath>
+<g clip-path="url(#f)">
+  <rect x="40" y="62" height="16" fill="#b388ff" width="0">
+    <animate attributeName="width" values="0;372;558;614;614" keyTimes="0;.2;.45;.6;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <rect class="shine" x="40" y="62" width="50" height="16" fill="#ffffff" opacity=".2"/>
+</g>
+<text class="mono pct" x="676" y="75" font-size="14" fill="#ffd33d">99%</text>
+<text class="mono" x="40" y="108" font-size="13" fill="#8b949e">stuck at 99% since forever. zero organic neurons were harmed. mostly.</text>
+<text class="mono" x="40" y="130" font-size="13" fill="#8b949e">thanks for scrolling this far, you absolute legend</text>
+<rect class="cursor" x="467" y="121" width="9" height="13" fill="#ff4fd8"/>
+
+</svg>

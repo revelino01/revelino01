@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" role="img" aria-label="revelino01: a human who lets AI agents write most of the code. Do not expect good code here.">
+<title>revelino01: a human who lets AI agents write most of the code. Do not expect good code here.</title>
+<style>
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.mono { font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
+.big { font-size: 66px; font-weight: 800; letter-spacing: 2px; }
+.g1 { fill: #39c5ff; opacity: .8; animation: g1 3.2s infinite steps(1); }
+.g2 { fill: #ff4fd8; opacity: .8; animation: g2 3.2s infinite steps(1); }
+.main { fill: #e6edf3; animation: flick 3.2s infinite steps(1); }
+@keyframes g1 { 0%,86%,100% { transform: translate(0,0); } 88% { transform: translate(-6px,2px); } 90% { transform: translate(5px,-3px); } 92% { transform: translate(-3px,0); } 94% { transform: translate(0,0); } }
+@keyframes g2 { 0%,86%,100% { transform: translate(0,0); } 88% { transform: translate(6px,-2px); } 90% { transform: translate(-5px,3px); } 92% { transform: translate(3px,1px); } 94% { transform: translate(0,0); } }
+@keyframes flick { 0%,87%,93%,100% { opacity: 1; } 89% { opacity: .35; } 91% { opacity: .8; } }
+.scan { animation: scan 7s linear infinite; }
+@keyframes scan { from { transform: translateY(-60px); } to { transform: translateY(300px); } }
+.cursor { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.tag { animation: pop 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.t2 { animation-delay: .5s; } .t3 { animation-delay: 1s; } .t4 { animation-delay: 1.5s; }
+@keyframes pop { 0%,70%,100% { transform: translateY(0); } 78% { transform: translateY(-4px); } 86% { transform: translateY(0); } }
+.dot { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.spark { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size: 22px; animation: float 5s ease-in-out infinite; }
+.s2 { animation-delay: 1.6s; } .s3 { animation-delay: 3.1s; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); opacity: .9; } 50% { transform: translateY(-10px) rotate(12deg); opacity: .5; } }
+</style>
+
+<defs>
+  <linearGradient id="edge" x1="0" x2="1">
+    <stop offset="0" stop-color="#ff4fd8"/><stop offset=".5" stop-color="#b388ff"/><stop offset="1" stop-color="#39c5ff"/>
+  </linearGradient>
+  <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity="0.035"/></pattern>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39c5ff" stop-opacity="0"/><stop offset=".5" stop-color="#39c5ff" stop-opacity=".10"/><stop offset="1" stop-color="#39c5ff" stop-opacity="0"/></linearGradient>
+  <clipPath id="win"><rect x="1" y="1" width="838" height="298" rx="14"/></clipPath>
+  <clipPath id="c1"><rect x="40" y="88" height="24" width="0"><animate attributeName="width" values="0;0;120;120" keyTimes="0;.02;.12;1" dur="9s" repeatCount="indefinite"/></rect></clipPath>
+  <clipPath id="c2"><rect x="40" y="168" height="24" width="0"><animate attributeName="width" values="0;0;560;560" keyTimes="0;.14;.45;1" dur="9s" repeatCount="indefinite"/></rect></clipPath>
+  <clipPath id="c3"><rect x="40" y="196" height="24" width="0"><animate attributeName="width" values="0;0;600;600" keyTimes="0;.47;.8;1" dur="9s" repeatCount="indefinite"/></rect></clipPath>
+</defs>
+<g clip-path="url(#win)">
+  <rect width="840" height="300" fill="#161b22"/>
+  <rect width="840" height="40" fill="#1c2230"/>
+  <circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="42" cy="20" r="6" fill="#febc2e"/><circle cx="62" cy="20" r="6" fill="#28c840"/>
+  <text x="420.0" y="25" text-anchor="middle" class="mono" font-size="13" fill="#8b949e">~/revelino01 : slop.exe (not responding)</text>
+  <circle class="dot" cx="812" cy="20" r="5" fill="#3fff8b"/>
+  <text class="mono" x="40" y="105" font-size="16" fill="#3fff8b" clip-path="url(#c1)">$ whoami</text>
+  <g transform="translate(36,160)">
+    <text class="mono big g1" x="0" y="0">revelino01</text>
+    <text class="mono big g2" x="0" y="0">revelino01</text>
+    <text class="mono big main" x="0" y="0">revelino01</text>
+  </g>
+  <text class="mono" x="40" y="185" font-size="15" fill="#e6edf3" clip-path="url(#c2)">&gt; an AI-assisted human. or a human-assisted AI. unclear.</text>
+  <text class="mono" x="40" y="213" font-size="15" fill="#8b949e" clip-path="url(#c3)">&gt; do not expect good code here. do expect it to look cool.</text>
+  <rect class="cursor" x="40" y="222" width="10" height="3" fill="#ff4fd8"/>
+  <g class="tag"><rect x="40" y="246" width="100" height="30" rx="15" fill="none" stroke="#ff6b6b" stroke-width="1.5"/><text x="90" y="266" text-anchor="middle" class="mono" font-size="14" fill="#ff6b6b">tests: 0</text></g><g class="tag t2"><rect x="151.6" y="246" width="100" height="30" rx="15" fill="none" stroke="#ff4fd8" stroke-width="1.5"/><text x="201" y="266" text-anchor="middle" class="mono" font-size="14" fill="#ff4fd8">vibes: ∞</text></g><g class="tag t3"><rect x="263.2" y="246" width="201" height="30" rx="15" fill="none" stroke="#ffd33d" stroke-width="1.5"/><text x="364" y="266" text-anchor="middle" class="mono" font-size="14" fill="#ffd33d">reviewed by: nobody</text></g><g class="tag t4"><rect x="476.0" y="246" width="192" height="30" rx="15" fill="none" stroke="#3fff8b" stroke-width="1.5"/><text x="572" y="266" text-anchor="middle" class="mono" font-size="14" fill="#3fff8b">hallucinations: on</text></g>
+  <text class="spark" x="700" y="112">✨</text>
+  <text class="spark s2" x="760" y="150">🤖</text>
+  <text class="spark s3" x="690" y="190">🧪</text>
+  <rect width="840" height="300" fill="url(#lines)"/>
+  <rect class="scan" x="0" y="0" width="840" height="60" fill="url(#beam)"/>
+</g>
+<rect x="1" y="1" width="838" height="298" rx="14" fill="none" stroke="url(#edge)" stroke-width="2"/>
+
+</svg>
