@@ -20,7 +20,7 @@
 @keyframes pop { 0%,70%,100% { transform: translateY(0); } 78% { transform: translateY(-4px); } 86% { transform: translateY(0); } }
 .dot { animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
-.spark { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size: 22px; animation: float 5s ease-in-out infinite; }
+.spark { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size: 22px; transform-box: fill-box; transform-origin: center; animation: float 5s ease-in-out infinite; }
 .s2 { animation-delay: 1.6s; } .s3 { animation-delay: 3.1s; }
 @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); opacity: .9; } 50% { transform: translateY(-10px) rotate(12deg); opacity: .5; } }
 </style>
