@@ -326,14 +326,14 @@ def pipeline(t):
     import random
     rnd = random.Random(7)
     w, h = 840, 300
-    D = 11  # seconds per loop; every keyframe below is a % of this
+    D = 13  # seconds per loop; every keyframe below is a % of this
     ny = 128
     xs = [110 + i * 155 for i in range(5)]
     names = ["lint", "tests", "review", "deploy", "prod"]
     # % of the loop when the bullet reaches each node (it leaves lint at 12%)
-    b0, b1 = 12.0, 28.0
+    b0, b1 = 10.0, 30.0
     hit = [b0 + (b1 - b0) * (x - xs[0]) / (xs[-1] - xs[0]) for x in xs]
-    fire_on, fire_full, fire_off = 31.0, 40.0, 93.0
+    fire_on, fire_full, fire_off = 33.0, 42.0, 93.0
 
     css = [f"""
 .mono {{ font-family: {MONO}; }}
