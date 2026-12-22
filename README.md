@@ -61,14 +61,14 @@ Do not expect good code here. Do expect it to look cool.</i></p>
 
 </div>
 
-<h2>📡 Live telemetry</h2>
+<h2>⏳ My coding skills, live</h2>
 
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/meter-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/meter-light.svg" />
-  <img alt="Slop meter with made up numbers" src="assets/meter-dark.svg" width="100%" />
+  <img alt="Coding skills that depend on the coding agent 5-hour and weekly limits, and halt the project when they run out" src="assets/meter-dark.svg" width="100%" />
 </picture>
 
 </div>

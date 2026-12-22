@@ -125,46 +125,125 @@ def header(t):
 
 # ---------------------------------------------------------------- slop meter
 def meter(t):
-    w, h = 840, 230
-    rows = [
-        ("Token saturation", 100, t["pink"], ""),
-        ("Delusional confidence", 91, t["purple"], ""),
-        ("Works on my phone", 87, t["green"], ""),
-        ("Authentic human cognition", 3, t["cyan"], "flk"),
-    ]
+    """Coding skills as a function of the coding agent's 5-hour and weekly usage limits."""
+    w, h = 840, 250
+    D = 16
+    # (time fraction, fill fraction) keyframes for each bar
+    five = [(0, 0), (.04, 0), (.38, 1), (.50, 1), (.505, 0), (.74, .6), (.96, .6), (1, 0)]
+    week = [(0, 0), (.04, 0), (.38, .35), (.50, .35), (.74, 1), (.96, 1), (1, 0)]
+
+    def at(kfs, x):
+        for (t0, v0), (t1, v1) in zip(kfs, kfs[1:]):
+            if t0 <= x <= t1:
+                return v0 if t1 == t0 else v0 + (v1 - v0) * (x - t0) / (t1 - t0)
+        return kfs[-1][1]
+
+    def windows(items):
+        """items: list of (start, end, svg) -> elements shown only in [start, end)."""
+        out = []
+        for s0, s1, el in items:
+            if s0 <= 0:
+                vals, kts = "1;0;0", f"0;{s1:.4f};1"
+            elif s1 >= 1:
+                vals, kts = "0;1", f"0;{s0:.4f}"
+            else:
+                vals, kts = "0;1;0", f"0;{s0:.4f};{s1:.4f}"
+            out.append(f'<g opacity="{1 if s0 <= 0 else 0}"><animate attributeName="opacity" calcMode="discrete" dur="{D}s" repeatCount="indefinite" values="{vals}" keyTimes="{kts}"/>{el}</g>')
+        return "".join(out)
+
+    def colour(v):
+        return t["green"] if v < .7 else (t["yellow"] if v < .9 else t["red"])
+
+    bx, bw = 230, 470
+    rows = []
+    for i, (label, kfs) in enumerate((("5-hour limit", five), ("weekly limit", week))):
+        y = 66 + i * 40
+        kt = ";".join(f"{k:.3f}" for k, _ in kfs)
+        ws = ";".join(f"{bw * v:.0f}" for _, v in kfs)
+        # colour and percentage, sampled
+        step = .01
+        samples = [round(k * step, 4) for k in range(int(1 / step))]
+        cols = [colour(at(kfs, s)) for s in samples]
+        col_vals = ";".join(cols + [cols[0]])
+        col_kts = ";".join(f"{s:.4f}" for s in samples) + ";1"
+        pct_items, cur, start = [], None, 0.0
+        for s in samples + [1.0]:
+            v = round(at(kfs, s) * 100) if s < 1 else None
+            if v != cur:
+                if cur is not None:
+                    c = colour(cur / 100)
+                    pct_items.append((start, s, f'<text class="mono" x="{bx+bw+16}" y="{y+14}" font-size="14" font-weight="700" fill="{c}">{cur}%</text>'))
+                cur, start = v, s
+        rows.append(f"""
+<text class="mono" x="40" y="{y+14}" font-size="14" fill="{t['text']}">{label}</text>
+<rect x="{bx}" y="{y}" width="{bw}" height="18" rx="9" fill="{t['panel2']}" stroke="{t['border']}"/>
+<clipPath id="b{i}"><rect x="{bx}" y="{y}" width="{bw}" height="18" rx="9"/></clipPath>
+<g clip-path="url(#b{i})">
+  <rect x="{bx}" y="{y}" height="18" width="0" fill="{t['green']}">
+    <animate attributeName="width" dur="{D}s" repeatCount="indefinite" values="{ws}" keyTimes="{kt}"/>
+    <animate attributeName="fill" calcMode="discrete" dur="{D}s" repeatCount="indefinite" values="{col_vals}" keyTimes="{col_kts}"/>
+  </rect>
+  <rect class="shine" x="{bx}" y="{y}" width="60" height="18" fill="#ffffff" opacity=".18"/>
+</g>
+{windows(pct_items)}""")
+
+    skill = [(0, .2, "senior engineer (10x, allegedly)", t["green"]),
+             (.2, .38, "mid-level, getting sloppy", t["yellow"]),
+             (.38, .50, "none. the AI is out of tokens.", t["red"]),
+             (.50, .62, "senior engineer again", t["green"]),
+             (.62, .74, "copy-paste intern", t["yellow"]),
+             (.74, 1, "unemployed until the weekly reset", t["red"])]
+    status = [(0, .38, "🟢 shipping features", t["green"]),
+              (.38, .50, "🔴 PROJECT HALTED: touching grass", t["red"]),
+              (.50, .74, "🟢 limit reset, back to shipping", t["green"]),
+              (.74, 1, "🔴 PROJECT HALTED: see you next week", t["red"])]
+    sk = windows([(a, b, f'<text class="mono" x="{bx}" y="172" font-size="14" font-weight="700" fill="{c}">{escape(s)}</text>') for a, b, s, c in skill])
+    st = windows([(a, b, f'<text class="mono" x="{bx}" y="200" font-size="14" font-weight="700" fill="{c}">{escape(s)}</text>') for a, b, s, c in status])
+
+    def pc(f):
+        return f"{f*100:.2f}%"
+
     css = f"""
 .mono {{ font-family: {MONO}; }}
-.flk {{ animation: flk 1.7s steps(1) infinite; }}
-@keyframes flk {{ 0%,100% {{ opacity: 1; }} 20% {{ opacity: .2; }} 24% {{ opacity: 1; }} 61% {{ opacity: .4; }} 64% {{ opacity: 1; }} }}
+.emo {{ font-family: {EMOJI}; }}
 .shine {{ animation: shine 2.8s linear infinite; }}
 @keyframes shine {{ from {{ transform: translateX(-120px); }} to {{ transform: translateX(560px); }} }}
 .warn {{ animation: blink 1.2s steps(1) infinite; }}
 @keyframes blink {{ 50% {{ opacity: .25; }} }}
+.st {{ transform-box: fill-box; transform-origin: center; animation-duration: {D}s; animation-iteration-count: infinite; animation-timing-function: ease-out; opacity: 0; }}
+.st1 {{ animation-name: st1; }} .st2 {{ animation-name: st2; }}
+@keyframes st1 {{ 0%,{pc(.379)} {{ opacity: 0; transform: rotate(-8deg) scale(2.4); }} {pc(.395)} {{ opacity: 1; transform: rotate(-8deg) scale(.95); }} {pc(.405)},{pc(.495)} {{ opacity: 1; transform: rotate(-8deg) scale(1); }} {pc(.50)},100% {{ opacity: 0; transform: rotate(-8deg) scale(1); }} }}
+@keyframes st2 {{ 0%,{pc(.739)} {{ opacity: 0; transform: rotate(-8deg) scale(2.4); }} {pc(.755)} {{ opacity: 1; transform: rotate(-8deg) scale(.95); }} {pc(.765)},{pc(.955)} {{ opacity: 1; transform: rotate(-8deg) scale(1); }} {pc(.96)},100% {{ opacity: 0; transform: rotate(-8deg) scale(1); }} }}
+.dim {{ animation: dim {D}s infinite; opacity: 0; }}
+@keyframes dim {{ 0%,{pc(.379)} {{ opacity: 0; }} {pc(.39)},{pc(.495)} {{ opacity: .6; }} {pc(.50)},{pc(.739)} {{ opacity: 0; }} {pc(.75)},{pc(.955)} {{ opacity: .7; }} {pc(.96)},100% {{ opacity: 0; }} }}
+.edge {{ animation: edge {D}s infinite; }}
+@keyframes edge {{ 0%,{pc(.379)} {{ stroke: {t['border']}; }} {pc(.38)},{pc(.495)} {{ stroke: {t['red']}; }} {pc(.50)},{pc(.739)} {{ stroke: {t['border']}; }} {pc(.74)},{pc(.955)} {{ stroke: {t['red']}; }} {pc(.96)},100% {{ stroke: {t['border']}; }} }}
 """
-    bx, bw = 300, 440
-    parts = []
-    for i, (label, pct, col, extra) in enumerate(rows):
-        y = 70 + i * 38
-        full = bw * pct / 100
-        delay = 0.25 * i
-        parts.append(f"""
-<text class="mono" x="40" y="{y+14}" font-size="14" fill="{t['text']}">{escape(label)}</text>
-<rect x="{bx}" y="{y}" width="{bw}" height="18" rx="9" fill="{t['panel2']}" stroke="{t['border']}"/>
-<clipPath id="b{i}"><rect x="{bx}" y="{y}" width="{bw}" height="18" rx="9"/></clipPath>
-<g clip-path="url(#b{i})">
-  <rect class="{extra}" x="{bx}" y="{y}" height="18" rx="9" fill="{col}" width="0">
-    <animate attributeName="width" values="0;0;{full:.0f};{full:.0f}" keyTimes="0;{delay/6:.3f};{(delay+1.4)/6:.3f};1" dur="6s" repeatCount="indefinite"/>
-  </rect>
-  <rect class="shine" x="{bx}" y="{y}" width="60" height="18" fill="#ffffff" opacity=".18"/>
-</g>
-<text class="mono {extra}" x="{bx+bw+14}" y="{y+14}" font-size="14" fill="{col}">{pct}%</text>""")
+
+    def stamp(cls, title, sub):
+        return f"""<g class="st {cls}">
+  <rect x="{w/2-230}" y="{h/2-48}" width="460" height="96" rx="10" fill="{t['panel']}" fill-opacity=".85" stroke="{t['red']}" stroke-width="5"/>
+  <rect x="{w/2-220}" y="{h/2-38}" width="440" height="76" rx="6" fill="none" stroke="{t['red']}" stroke-width="2"/>
+  <text class="mono" x="{w/2}" y="{h/2+4}" text-anchor="middle" font-size="34" font-weight="900" letter-spacing="3" fill="{t['red']}">{escape(title)}</text>
+  <text class="mono" x="{w/2}" y="{h/2+28}" text-anchor="middle" font-size="13" font-weight="700" fill="{t['red']}">{escape(sub)}</text>
+</g>"""
+
     body = f"""
-<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="14" fill="{t['panel']}" stroke="{t['border']}"/>
-<text class="mono warn" x="40" y="42" font-size="15" font-weight="700" fill="{t['yellow']}">⚠ LATENT SPACE TELEMETRY</text>
-<text class="mono" x="{w-40}" y="42" text-anchor="end" font-size="12" fill="{t['muted']}">numbers are made up, just like my code</text>
-{''.join(parts)}
+<rect class="edge" x="1" y="1" width="{w-2}" height="{h-2}" rx="14" fill="{t['panel']}" stroke="{t['border']}" stroke-width="2"/>
+<text class="mono warn" x="40" y="40" font-size="15" font-weight="700" fill="{t['yellow']}">⚠ MY CODING SKILLS</text>
+<text class="mono" x="{w-40}" y="40" text-anchor="end" font-size="12" fill="{t['muted']}">powered entirely by coding agent usage limits</text>
+{''.join(rows)}
+<line x1="40" y1="146" x2="{w-40}" y2="146" stroke="{t['border']}" stroke-dasharray="4 4"/>
+<text class="mono" x="40" y="172" font-size="14" fill="{t['muted']}">skill level</text>
+{sk}
+<text class="mono" x="40" y="200" font-size="14" fill="{t['muted']}">status</text>
+{st}
+<text class="mono" x="40" y="{h-18}" font-size="11" fill="{t['muted']}">when either bar hits 100%, so do I.</text>
+<rect class="dim" x="2" y="2" width="{w-4}" height="{h-4}" rx="13" fill="{t['bg']}"/>
+{stamp("st1", "PROJECT HALTED", "5-hour limit reached. resets in 4h 59m.")}
+{stamp("st2", "PROJECT HALTED", "weekly limit reached. see you next week.")}
 """
-    return svg(w, h, body, css, "Slop meter: token saturation 100%, delusional confidence 91%, works on my phone 87%, authentic human cognition 3%")
+    return svg(w, h, body, css, "My coding skills, powered by coding agent usage limits: when the 5-hour or weekly limit hits 100%, the project is halted")
 
 
 # ---------------------------------------------------------------- donut
