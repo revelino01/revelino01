@@ -259,15 +259,16 @@ def pipeline(t):
         ("prod", "🔥", "on fire", "(as designed)", t["red"]),
     ]
     n = len(stages)
-    gap = (w - 80) / (n - 1)
+    left = 110
+    gap = (w - 2 * left) / (n - 1)
     parts = []
     for i, (name, icon, status, sub, col) in enumerate(stages):
-        x = 40 + i * gap
+        x = left + i * gap
         on = (0.6 + i * 1.5) / dur
         kt = f"0;{on:.3f};{on+0.02:.3f};0.92;0.96;1"
         vals = "0;0;1;1;0;0"
         if i < n - 1:
-            x2 = 40 + (i + 1) * gap
+            x2 = left + (i + 1) * gap
             parts.append(f'<line x1="{x+22}" y1="110" x2="{x2-22}" y2="110" stroke="{t["border"]}" stroke-width="3" stroke-dasharray="6 6"/>')
             parts.append(
                 f'<line x1="{x+22}" y1="110" x2="{x+22}" y2="110" stroke="{col}" stroke-width="3">'
@@ -425,7 +426,7 @@ def footer(t):
 <text class="mono pct" x="{bx+bw+16}" y="75" font-size="14" fill="{t['yellow']}">99%</text>
 <text class="mono" x="40" y="108" font-size="13" fill="{t['muted']}">stuck at 99% since forever. zero organic neurons were harmed. mostly.</text>
 <text class="mono" x="40" y="130" font-size="13" fill="{t['muted']}">thanks for scrolling this far, you absolute legend</text>
-<rect class="cursor" x="467" y="121" width="9" height="13" fill="{t['pink']}"/>
+<rect class="cursor" x="440" y="121" width="9" height="13" fill="{t['pink']}"/>
 """
     return svg(w, h, body, css, "Compiling personality: stuck at 99%. Thanks for scrolling this far.")
 
