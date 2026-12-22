@@ -55,7 +55,7 @@ def write(name, theme, content):
 def censor_blocks(t):
     """Three floating censor bars where the tool logos would be. No logos, just the joke."""
     items = [(625, 62, "the one that writes my code", "", ""),
-             (660, 122, "the one with antigravity", " b2", " j2"),
+             (640, 122, "the one with antigravity", " b2", " j2"),
              (620, 182, "the llama one", " b3", " j3")]
     out = []
     for x, y, hint, b, j in items:
